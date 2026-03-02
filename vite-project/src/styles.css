@@ -1,0 +1,528 @@
+/* ============================================
+   SIMPSONS APP - ESTILOS GLOBALES
+   ============================================ */
+/* ---- Fuente Simpsonfont (archivo local) ---- */
+@font-face {
+    font-family: 'Simpsonfont';
+    src: url('/src/assets/fonts/Simpsons.otf') format('opentype');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ---- Reset b�sico ---- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Simpsonfont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #87CEEB;
+    color: #222;
+    line-height: 1.6;
+    letter-spacing: 0.3px;
+    overflow-x: hidden;
+}
+
+    /* ============================================
+   FONDO DE NUBES ANIMADO (CSS PURO)
+   ============================================ */
+
+    /* Capa 1 de nubes - deriva lenta */
+    body::before,
+    body::after {
+        content: '';
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 300%;
+        height: 100%;
+        z-index: -1;
+        pointer-events: none;
+    }
+
+    body::before {
+        background: radial-gradient(ellipse 120px 60px at 10% 20%, white 90%, transparent 100%), radial-gradient(ellipse 80px 40px at 12% 18%, white 90%, transparent 100%), radial-gradient(ellipse 90px 45px at 8% 22%, white 90%, transparent 100%), radial-gradient(ellipse 150px 70px at 35% 60%, white 90%, transparent 100%), radial-gradient(ellipse 100px 50px at 37% 58%, white 90%, transparent 100%), radial-gradient(ellipse 110px 55px at 33% 63%, white 90%, transparent 100%), radial-gradient(ellipse 100px 50px at 60% 25%, white 90%, transparent 100%), radial-gradient(ellipse 70px 35px at 62% 23%, white 90%, transparent 100%), radial-gradient(ellipse 80px 40px at 58% 28%, white 90%, transparent 100%), radial-gradient(ellipse 130px 65px at 82% 70%, white 90%, transparent 100%), radial-gradient(ellipse 90px 45px at 84% 68%, white 90%, transparent 100%), radial-gradient(ellipse 100px 50px at 80% 73%, white 90%, transparent 100%);
+        animation: driftSlow 40s linear infinite;
+    }
+
+    /* Capa 2 de nubes - deriva m�s r�pida y offset */
+    body::after {
+        background: radial-gradient(ellipse 110px 55px at 20% 45%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 75px 38px at 22% 43%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 85px 43px at 18% 48%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 140px 70px at 50% 15%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 95px 48px at 52% 13%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 105px 53px at 48% 18%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 120px 60px at 75% 50%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 80px 40px at 77% 48%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 90px 45px at 73% 53%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 100px 50px at 95% 30%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 70px 35px at 97% 28%, rgba(255,255,255,0.85) 90%, transparent 100%), radial-gradient(ellipse 80px 40px at 93% 33%, rgba(255,255,255,0.85) 90%, transparent 100%);
+        animation: driftFast 25s linear infinite;
+    }
+
+@keyframes driftSlow {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-33.33%);
+    }
+}
+
+@keyframes driftFast {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-33.33%);
+    }
+}
+
+/* ============================================
+   NAVBAR
+   ============================================ */
+/* ============================================
+   NAVBAR - ESTILO FLOTANTE
+   ============================================ */
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 2rem;
+    background-color: #f9c307; /* Amarillo Simpsons */
+    border: 2px solid #222;    /* Borde visible para definir la forma */
+    
+    /* Efecto Flotante */
+    margin: 20px auto 0;       /* Margen superior de 20px y centrado automático */
+    width: 95%;                /* Un poco más estrecho que la pantalla */
+    max-width: 1200px;         /* Limita el ancho en monitores grandes */
+    border-radius: 50px;       /* Esquinas redondeadas */
+    
+    /* Sombra para dar profundidad */
+    box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+    
+    /* Posicionamiento */
+    position: sticky;
+    top: 20px;                 /* Se mantiene a 20px de arriba al hacer scroll */
+    z-index: 1000;
+}
+
+.navbar-brand {
+    font-size: 1.4rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.navbar-links {
+    list-style: none;
+    display: flex;
+    gap: 2rem;
+}
+
+.navbar-links a {
+    text-decoration: none;
+    color: #222;
+    font-weight: 700;
+    transition: transform 0.2s, color 0.2s;
+}
+
+.navbar-links a:hover {
+    color: #fff;
+    transform: scale(1.1);
+}
+
+/* ============================================
+   CONTENEDORES Y T�TULOS
+   ============================================ */
+.page-container {
+    padding: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.page-title {
+    font-family: 'Simpsonfont', sans-serif;
+    font-size: 3rem;
+    margin-bottom: 2rem;
+    text-align: center;
+    color: #222;
+    text-shadow: 2px 2px 0px #f9c307;
+    letter-spacing: 1px;
+}
+
+/* ============================================
+   LOADING - DONUT SPINNER
+   ============================================ */
+.loading-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 0;
+    gap: 1.5rem;
+}
+
+.donut-spinner {
+    width: 100px;
+    height: 100px;
+    animation: spin 1.2s linear infinite;
+    filter: drop-shadow(0 4px 8px rgba(0,0,0,0.3));
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.loading-text {
+    text-align: center;
+    font-size: 1.3rem;
+    font-weight: bold;
+    color: #555;
+}
+
+/* ============================================
+   HOME (INICIO)
+   ============================================ */
+.home-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+    text-align: center;
+}
+
+.home-logo {
+    width: min(500px, 85vw);
+    margin-bottom: 1.5rem;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+    animation: logoEntrance 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+}
+
+@keyframes logoEntrance {
+    from {
+        opacity: 0;
+        transform: scale(0.7) translateY(-30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+    }
+}
+
+.home-subtitle {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: #333;
+    font-weight: 600;
+    background: rgba(255,255,255,0.75);
+    padding: 0.4rem 1.2rem;
+    border-radius: 20px;
+}
+
+.home-buttons {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.home-btn {
+    padding: 1rem 2rem;
+    font-family: 'Simpsonfont', sans-serif;
+    font-size: 1.3rem;
+    background-color: rgba(249, 195, 7, 0.85);
+    border: 2px solid #222;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 3px 3px 0px #222;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(4px);
+}
+
+    .home-btn:hover {
+        transform: translate(-2px, -2px);
+        box-shadow: 5px 5px 0px #222;
+    }
+
+/* ============================================
+   PERSONAJES Y LOCALIDADES (GRIDS)
+   ============================================ */
+.characters-grid, .locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 2rem;
+}
+
+.character-card, .location-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+    border: 2px solid rgba(221, 221, 221, 0.6);
+    border-radius: 12px;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: border-color 0.3s, box-shadow 0.3s, transform 0.2s;
+}
+
+    .character-card:hover, .location-card:hover {
+        border-color: #f9c307;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.1);
+        transform: translateY(-3px);
+    }
+
+.character-image, .location-image {
+    width: 100%;
+    height: 200px;
+    object-fit: contain;
+    margin-bottom: 1rem;
+    border-radius: 8px;
+}
+
+.location-image {
+    object-fit: cover;
+}
+
+.character-name, .location-name {
+    font-size: 1.1rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.location-use {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 0.3rem;
+    font-style: italic;
+}
+
+.quote-btn {
+    background-color: rgba(249, 195, 7, 0.85);
+    border: 1px solid #222;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Simpsonfont', sans-serif;
+    font-size: 1rem;
+    transition: background-color 0.2s;
+}
+
+    .quote-btn:hover {
+        background-color: #e0ac00;
+    }
+
+/* ============================================
+   EPISODIOS (LAYOUT ESPECIAL)
+   ============================================ */
+.episodes-layout {
+    display: flex;
+    gap: 2rem;
+    height: 75vh;
+}
+
+.episodes-list {
+    flex: 1;
+    overflow-y: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+    padding-right: 1rem;
+}
+
+.episode-card {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(4px);
+    border: 1px solid rgba(238, 238, 238, 0.7);
+    border-radius: 8px;
+    padding: 0.8rem;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+    .episode-card:hover {
+        border-color: #f9c307;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.08);
+    }
+
+.episode-image {
+    width: 100%;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 4px;
+}
+
+.episode-name {
+    font-size: 0.85rem;
+    font-weight: bold;
+    margin: 0.5rem 0;
+}
+
+.summary-btn {
+    background: rgba(74, 144, 226, 0.9);
+    color: white;
+    border: none;
+    padding: 0.4rem 0.8rem;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 100%;
+    font-family: 'Simpsonfont', sans-serif;
+    font-size: 0.95rem;
+    transition: background-color 0.2s;
+}
+
+    .summary-btn:hover {
+        background-color: #357abd;
+    }
+
+.episodes-summary-panel {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(6px);
+    padding: 2rem;
+    border-radius: 12px;
+    border: 2px solid #f9c307;
+    overflow-y: auto;
+}
+
+.summary-title {
+    font-family: 'Simpsonfont', sans-serif;
+    font-size: 1.6rem;
+    margin-bottom: 0.4rem;
+    border-bottom: 2px solid #f9c307;
+    padding-bottom: 0.5rem;
+}
+
+.summary-season {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 1rem;
+}
+
+.summary-image-detail {
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 1rem;
+}
+
+.summary-text {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: #444;
+}
+
+.summary-placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    color: #999;
+    font-style: italic;
+    text-align: center;
+}
+/* ============================================
+   EPISODIOS - DETALLE (ESTILO SIMPSONS)
+   ============================================ */
+
+.episodes-summary-panel {
+    flex: 1;
+    background: white;
+    padding: 2rem;
+    border-radius: 20px;
+    border: 2px solid #f9c307;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    overflow-y: auto;
+    position: sticky;
+    top: 80px; /* Ajustado para que no choque con tu nuevo navbar flotante */
+}
+
+/* El título del episodio */
+.summary-title {
+    font-family: 'Patrick Hand', cursive; /* Fuente estilo comic legible */
+    font-size: 2.2rem;
+    color: #222;
+    margin-bottom: 0.5rem;
+    line-height: 1.1;
+}
+
+/* La información extra (Temporada, Episodio, Fecha) */
+.summary-meta {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.2rem;
+    color: #f9c307;
+    background: #222; /* Fondo oscuro para resaltar la info */
+    display: inline-block;
+    padding: 2px 12px;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+}
+
+/* El texto del resumen */
+.summary-text {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.3rem; /* Un poco más grande para facilitar la lectura */
+    line-height: 1.4;
+    color: #444;
+    text-align: left;
+}
+
+/* ============================================
+   PAGINACI�N
+   ============================================ */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    margin-top: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.pagination-btn {
+    padding: 0.5rem 1.5rem;
+    background: rgba(249, 195, 7, 0.85);
+    backdrop-filter: blur(4px);
+    border: 2px solid #222;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: 'Simpsonfont', sans-serif;
+    font-size: 1rem;
+    transition: transform 0.15s;
+}
+
+    .pagination-btn:hover:not(:disabled) {
+        transform: scale(1.05);
+    }
+
+    .pagination-btn:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+.pagination-info {
+    font-weight: 600;
+    color: #444;
+}
+
+.pagination-select {
+    padding: 0.5rem 1rem;
+    font-family: 'Simpsonfont', sans-serif;
+    font-size: 1rem;
+    border: 2px solid #222;
+    border-radius: 5px;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    max-width: 220px;
+}
+
+    .pagination-select:focus {
+        outline: none;
+        border-color: #f9c307;
+    }
